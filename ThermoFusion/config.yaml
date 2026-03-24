@@ -1,0 +1,20 @@
+# project: enzyme-stability
+# name: example_training
+name: ThermoFusion_run1
+datasets: [fireprot]
+
+training:
+  num_workers: 0
+  learn_rate: 0.001
+  epochs: 150
+  lr_schedule: true
+  # mpnn_learn_rate: 0.001
+  # two_stage: true
+
+model:
+  hidden_dims: [64, 32]
+  subtract_mut: true
+  num_final_layers: 2
+  freeze_weights: true
+  load_pretrained: true
+  ipa: true

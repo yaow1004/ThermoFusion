@@ -1,0 +1,14 @@
+platform:
+  accel: "gpu"
+  cache_dir: "~/PycharmProjects/ThermoFusion/enzyme_stability_cache"
+  thermompnn_dir: "~/PycharmProjects/ThermoFusion"
+
+
+data_loc:
+        megascale_csv: "~/PycharmProjects/ThermoFusion/data/megascale/Tsuboyama2023_Dataset2_Dataset3_20230416.csv"
+        megascale_splits: "~/PycharmProjects/ThermoFusion/data/dataset_splits/mega_splits.pkl"
+        megascale_pdbs: "~/PycharmProjects/ThermoFusion/data/megascale/AlphaFold_model_PDBs"
+
+        fireprot_csv: "~/PycharmProjects/ThermoFusion/data/fireprot/4_fireprotDB_bestpH.csv"
+        fireprot_splits: "~/PycharmProjects/ThermoFusion/data/dataset_splits/fireprot_splits.pkl"
+        fireprot_pdbs: "~/PycharmProjects/ThermoFusion/data/fireprot/pdbs"
