@@ -1,7 +1,7 @@
 platform:
   accel: "gpu"
   cache_dir: "~/PycharmProjects/ThermoFusion/enzyme_stability_cache"
-  thermompnn_dir: "~/PycharmProjects/ThermoFusion"
+  thermofusion_dir: "~/PycharmProjects/ThermoFusion"
 
 
 data_loc:
