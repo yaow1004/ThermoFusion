@@ -53,7 +53,7 @@ def get_protein_mpnn(cfg, version: str = "v_48_020.pt") -> ProteinMPNN:
     hidden_dim = getattr(cfg.model, "hidden_dim", 128)
     num_layers = getattr(cfg.model, "mpnn_num_layers", 3)
 
-    model_weight_dir = os.path.join(cfg.platform.thermompnn_dir, "vanilla_model_weights")
+    model_weight_dir = os.path.join(cfg.platform.thermofusion_dir, "vanilla_model_weights")
     checkpoint_path = os.path.join(model_weight_dir, version)
     map_location = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(checkpoint_path, map_location=map_location)
