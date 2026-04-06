@@ -64,7 +64,7 @@ datasets: fireprot
 ## Training
 ### **Run training** 
 ```bash
-python train_thermompnn.py config.yaml
+python train_thermompnn.py config.yaml $@
 ```
 Recommended hardware: NVIDIA A100 GPU
 
@@ -89,7 +89,7 @@ python custom_inference.py \
   - Best model trained on **FireProt**
   - Selected based on highest validation Spearman correlation
 
-## Ablation study models are also available:
+## Ablation study models are also available on zenodo:
 - ThermoMPNN
 - ThermoMPNN_IPA
 - ThermoMPNN_esm2
