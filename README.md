@@ -41,7 +41,8 @@ conda install -c conda-forge -c bioconda -c defaults \
     pandas numpy omegaconf joblib cudatoolkit=11.3 invariant-point-attention
 ```
 ##  Model Architecture
-The figure below shows the ThermoFusion model architecture:
+The figure below shows the ThermoFusion model architecture:\
+
 <img src="./architecture.png" alt="ThermoFusion Architecture" width="500"/>
 
 ## Configuration
