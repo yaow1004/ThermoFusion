@@ -11,6 +11,10 @@
 - DOI: https://doi.org/10.5281/zenodo.19199076
 
 ---
+##  Model Architecture
+The figure below shows the ThermoFusion model architecture:
+
+<img src="./architecture.png" alt="ThermoFusion Architecture" width="500"/>
 
 ## Installation
 ### **Clone repository**
@@ -40,10 +44,6 @@ conda install -c conda-forge -c bioconda -c defaults \
     torchmetrics pytorch-lightning biopython wandb mmseqs2 tqdm \
     pandas numpy omegaconf joblib cudatoolkit=11.3 invariant-point-attention
 ```
-##  Model Architecture
-The figure below shows the ThermoFusion model architecture:
-
-<img src="./architecture.png" alt="ThermoFusion Architecture" width="500"/>
 
 ## Configuration
 ### **1. Updates** local.yaml
