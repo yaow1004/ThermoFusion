@@ -42,7 +42,7 @@ conda install -c conda-forge -c bioconda -c defaults \
 ```
 ##  Model Architecture
 The figure below shows the ThermoFusion model architecture:
-![ThermoFusion Architecture](./architecture.png)
+<img src="./architecture.png" alt="ThermoFusion Architecture" width="500"/>
 
 ## Configuration
 ### **1. Updates** local.yaml
