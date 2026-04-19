@@ -8,8 +8,8 @@
 
 - **Datasets & Pretrained Models (Zenodo):**  
   https://zenodo.org/records/19436117  (DOI: https://doi.org/10.5281/zenodo.19199076)
-- **Protein Thermostability Prediction Tools Benchmarking Results(Zenodo):**
-  https://zenodo.org/records/19491718 (DOI 10.5281/zenodo.19491717)
+- **Protein Thermostability Prediction Tools Benchmarking Results(Zenodo):**  
+  [https://zenodo.org/records/19491718](https://zenodo.org/records/19491718)  (DOI 10.5281/zenodo.19491717)
 
 ---
 ##  Model Architecture
