@@ -14,6 +14,7 @@ except Exception:
     InvariantPointAttention = None
 
 
+
 def load_esm2(model_name: str = "esm2_t33_650M_UR50D", device: Optional[torch.device] = None):
     device = device or (torch.device("gpu"))
     if not hasattr(esm.pretrained, model_name):
@@ -53,7 +54,7 @@ def get_protein_mpnn(cfg, version: str = "v_48_020.pt") -> ProteinMPNN:
     hidden_dim = getattr(cfg.model, "hidden_dim", 128)
     num_layers = getattr(cfg.model, "mpnn_num_layers", 3)
 
-    model_weight_dir = os.path.join(cfg.platform.thermofusion_dir, "vanilla_model_weights")
+    model_weight_dir = os.path.join(cfg.platform.thermompnn_dir, "vanilla_model_weights")
     checkpoint_path = os.path.join(model_weight_dir, version)
     map_location = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(checkpoint_path, map_location=map_location)
@@ -80,6 +81,8 @@ def get_protein_mpnn(cfg, version: str = "v_48_020.pt") -> ProteinMPNN:
             p.requires_grad = False
 
     return model
+
+
 
 class IPAWrapper(nn.Module):
     """
@@ -150,6 +153,7 @@ class IPAWrapper(nn.Module):
         translations_fp32 = translations.to(torch.float32)
         mask_for_call = mask.bool().to(device) if (mask is not None) else None
 
+        # define closure (captures mask_for_call)
         def _call_for_checkpoint(s, p, r, t):
             return self._run_ipa_fp32(s, p, r, t, mask_for_call)
 
@@ -169,6 +173,7 @@ class IPAWrapper(nn.Module):
             out = out_fp32
 
         return out
+
 
 class TransferModel(nn.Module):
     def __init__(self, cfg):
@@ -237,8 +242,8 @@ class TransferModel(nn.Module):
 
     def forward(self, pdb, mutations: List[Any], tied_feat: bool = True):
         device = self._ensure_device()
-        
-        # ProteinMPNN features
+
+# ProteinMPNN features
         X, S, mask, lengths, chain_M, chain_encoding_all, chain_list_list, visible_list_list, \
         masked_list_list, masked_chain_length_list_list, chain_M_pos, omit_AA_mask, residue_idx, \
         dihedral_mask, tied_pos_list_of_lists_list, pssm_coef, pssm_bias, \
@@ -249,16 +254,16 @@ class TransferModel(nn.Module):
         all_mpnn_hid, mpnn_embed, _ = self.prot_mpnn(X, S, mask, chain_M, residue_idx, chain_encoding_all, None)
         mpnn_hid = torch.cat(all_mpnn_hid[: self.num_final_layers], -1)
         mpnn_feats = torch.cat([mpnn_hid[0], mpnn_embed[0]], dim=-1).to(device).float()
-        
-        # ESM embeddings
+
+# ESM embeddings
         seq = pdb[0].seq if hasattr(pdb[0], "seq") else pdb[0]["seq"]
         wt_esm = get_esm2_embeddings_for_sequence(
             self.esm_model, self.alphabet, seq, device=device, require_grad=(not self.freeze_esm)
         )
         if self.freeze_esm:
             wt_esm = wt_esm.detach()
-            
-        # Fuse MPNN + ESM2
+
+# Fuse MPNN + ESM2
         L = min(mpnn_feats.size(0), wt_esm.size(0))
         combined = torch.cat([mpnn_feats[:L], wt_esm[:L]], dim=-1).unsqueeze(0).to(device)
 
@@ -266,8 +271,24 @@ class TransferModel(nn.Module):
             if (self.use_ckpt_transformer and self.training) else self.transformer_fusion(combined)
 
         fused_feats = fused_feats.to(device)
-        
-        # Compute ddG per mutation 
+
+
+# structural feature
+        if self.ipa is not None:
+            B, L_, D = fused_feats.shape
+            try:
+                coords = X[..., :3].to(device) if X is not None else torch.zeros(B, L_, 3, device=device)
+                coords_t = coords if coords.ndim == 3 and coords.shape[-1] == 3 else torch.zeros(B, L_, 3, device=device)
+            except Exception:
+                coords_t = torch.zeros(B, L_, 3, device=device)
+
+            mask_tensor = mask.bool() if mask is not None else None
+            with torch.cuda.amp.autocast(enabled=False):
+                ipa_out = self.ipa(fused_feats, coords_t, mask=mask_tensor)
+                
+            fused_feats = fused_feats + ipa_out
+                
+# Step 4. Compute ddG per mutation 
         out = []
         for mut in mutations:
             if mut is None:
@@ -287,26 +308,11 @@ class TransferModel(nn.Module):
             if self.freeze_esm:
                 mt_esm = mt_esm.detach()
 
-            delta_feat = (mt_esm[pos] - wt_esm[pos]).to(device).unsqueeze(0)
+            delta_feat = (mt_esm[pos] - wt_esm[pos]).unsqueeze(0)
             delta_score = self.pos_reduction(delta_feat).squeeze(0)
             
-            # structural feature
             hid = fused_feats[0, pos]
-
-            if self.ipa is not None:
-                B, L_, D = fused_feats.shape
-                try:
-                    coords = X[..., :3].to(device) if X is not None else torch.zeros(B, L_, 3, device=device)
-                    coords_t = coords if coords.ndim == 3 and coords.shape[-1] == 3 else torch.zeros(B, L_, 3, device=device)
-                except Exception:
-                    coords_t = torch.zeros(B, L_, 3, device=device)
-
-                mask_tensor = mask if mask is not None else None
-                device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-                with torch.cuda.amp.autocast(enabled=False):
-                    ipa_out = self.ipa(fused_feats.to(device), coords_t.to(device), mask=mask)
-
-                ipa_out = ipa_out.to(device)
+        
 
             struct_scalar = hid.mean().unsqueeze(0)
 
