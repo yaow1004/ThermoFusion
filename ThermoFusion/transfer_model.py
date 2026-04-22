@@ -219,10 +219,16 @@ class TransferModel(nn.Module):
             nn.Linear(160, 1),
         )
 
+        # FIX: Input is now fusion_dim (1664) + 1 (delta_score) = 1665.
+        # Previously Linear(2, 16) discarded 1663 of 1664 fusion features via .mean().
         self.ddg_out = nn.Sequential(
-            nn.Linear(2, 16),
+            nn.Linear(fusion_dim + 1, 256),
             nn.ReLU(), nn.Dropout(0.1),
-            nn.Linear(16, 1),
+            nn.Linear(256, 128),
+            nn.ReLU(), nn.Dropout(0.1),
+            nn.Linear(128, 32),
+            nn.ReLU(), nn.Dropout(0.1),
+            nn.Linear(32, 1),
         )
 
         self.use_ipa = getattr(cfg.model, "ipa", False) and (InvariantPointAttention is not None)
@@ -314,7 +320,9 @@ class TransferModel(nn.Module):
             hid = fused_feats[0, pos]
         
 
-            struct_scalar = hid.mean().unsqueeze(0)
+            # FIX: keep full fusion_dim vector instead of collapsing to 1 scalar with .mean().
+            # Previously: struct_scalar = hid.mean().unsqueeze(0)  ← 1664 dims → 1 scalar
+            struct_scalar = hid.unsqueeze(0)  # ← [1664]
 
             ddg_input = torch.cat([struct_scalar.view(-1), delta_score.view(-1)], dim=0).unsqueeze(0).to(device)
             ddg_pred = self.ddg_out(ddg_input)[0, 0]
