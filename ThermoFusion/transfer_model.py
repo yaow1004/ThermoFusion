@@ -314,7 +314,9 @@ class TransferModel(nn.Module):
             if self.freeze_esm:
                 mt_esm = mt_esm.detach()
 
-            delta_feat = (mt_esm[pos] - wt_esm[pos]).unsqueeze(0)
+            #delta_feat = (mt_esm[pos] - wt_esm[pos]).unsqueeze(0)
+            #this was in the original
+            delta_feat = (mt_esm[pos] - wt_esm[pos]).to(device).unsqueeze(0)
             delta_score = self.pos_reduction(delta_feat).squeeze(0)
             
             hid = fused_feats[0, pos]
