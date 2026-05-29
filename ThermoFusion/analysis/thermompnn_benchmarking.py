@@ -10,7 +10,7 @@ import sys
 sys.path.append('../')
 from datasets import MegaScaleDataset, FireProtDataset, ddgBenchDataset
 from transfer_model import get_protein_mpnn
-from train_ThermoFusion import TransferModelPL
+from train_Thermofusion import TransferModelPL
 from protein_mpnn_utils import tied_featurize
 
 
