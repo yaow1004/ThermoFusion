@@ -89,7 +89,6 @@ python custom_inference.py \
 ## Model Weights
 - Available on Zenodo under the checkpoints folder
 - **ThermoFusion_model.ckpt**
-  - Best model trained on **FireProt**
-  - Selected based on highest validation Spearman correlation
+
 
 
