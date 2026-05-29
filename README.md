@@ -15,7 +15,7 @@
 ##  Model Architecture
 The figure below shows the ThermoFusion model architecture:
 
-<img src="./architecture.png" alt="ThermoFusion Architecture" width="500"/>
+<img src="./architecture.png" alt="ThermoFusion Architecture" width="800"/>
 
 ## Installation
 ### **Clone repository**
@@ -42,8 +42,8 @@ conda activate thermoFusion
 ```bash
 conda install pytorch torchvision torchaudio pytorch-cuda=11.7 -c pytorch -c nvidia
 conda install -c conda-forge -c bioconda -c defaults \
-    torchmetrics pytorch-lightning biopython wandb mmseqs2 tqdm \
-    pandas numpy omegaconf joblib cudatoolkit=11.3 invariant-point-attention
+    torchmetrics pytorch-lightning biopython wandb tqdm \
+    pandas numpy omegaconf joblib cudatoolkit=11.3 
 ```
 
 ## Configuration
@@ -92,9 +92,4 @@ python custom_inference.py \
   - Best model trained on **FireProt**
   - Selected based on highest validation Spearman correlation
 
-## Ablation study models are also available on zenodo:
-- ThermoMPNN
-- ThermoMPNN_IPA
-- ThermoMPNN_esm2
-- All follow the same training and inference protocol as ThermoFusion.
 
