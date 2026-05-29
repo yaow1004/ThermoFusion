@@ -130,8 +130,8 @@ class TransferModel(nn.Module):
         )
 
         self.ddg_out = nn.Sequential(
-            nn.LayerNorm(self.esm_dim + 1),
-            nn.Linear(self.esm_dim + 1, 128,),
+            nn.LayerNorm(1280 + 1),
+            nn.Linear(1280 + 1, 128,),
             nn.GELU(),
             nn.Dropout(0.2),
             nn.Linear(128, 64),
