@@ -8,9 +8,9 @@ import sys
 sys.path.append('../')
 from datasets import MegaScaleDataset, ddgBenchDataset, FireProtDataset, Mutation
 from protein_mpnn_utils import loss_smoothed, tied_featurize
-from train_ThermoFusion import TransferModelPL
+from train_thermofusion import TransferModelPL
 from model_utils import featurize
-from thermompnn_benchmarking import compute_centrality, ProteinMPNNBaseline, get_trained_model, ALPHABET
+from thermofusion_benchmarking import compute_centrality, ProteinMPNNBaseline, get_trained_model, ALPHABET
 
 
 def get_ssm_mutations(pdb):
