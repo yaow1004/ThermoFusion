@@ -79,6 +79,7 @@ Recommended hardware: NVIDIA A100 GPU
 
 ### **Run prediction** 
 ```bash
+cd analysis
 python custom_inference.py \
     --pdb your_structure.pdb \
     --chain A \
