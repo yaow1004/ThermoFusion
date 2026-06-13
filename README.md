@@ -81,7 +81,7 @@ cd analysis
 python custom_inference.py \
     --pdb your_structure.pdb \
     --chain A \
-    --model_path ~/ThermoFusion_model.ckpt \
+    --model_path ~/ThermoFusion_model_weights.ckpt \
     --out_dir ~/mutation_pred/
 ```
 
