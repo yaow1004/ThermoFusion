@@ -5,7 +5,7 @@ from tqdm import tqdm
 import torch
 
 from torchmetrics import MeanSquaredError, R2Score, SpearmanCorrCoef, PearsonCorrCoef
-from thermompnn_benchmarking import get_metrics
+from thermofusion_benchmarking import get_metrics
 
 
 def get_metrics_cpu():
