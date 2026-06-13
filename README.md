@@ -87,7 +87,7 @@ python custom_inference.py \
 
 ## Model Weights
 - Available on Zenodo under the checkpoints folder
-- **ThermoFusion_model.ckpt**
+- **ThermoFusion_model_weights.ckpt**
 
 
 
