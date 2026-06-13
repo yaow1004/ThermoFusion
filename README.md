@@ -1,6 +1,6 @@
 # ThermoFusion
 
-**ThermoFusion: Integrating Sequence and Structure with Machine Learning for Predicting Enzyme Thermostability**
+**ThermoFusion: A Multimodal Deep Learning Framework for Generalizable Prediction of Enzyme Thermostability**
 
 ---
 
