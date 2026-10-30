@@ -7,7 +7,7 @@
 ## Resources
 
 - **Full source code, trained model weights, datasets, benchmarking results (Zenodo):**  
-  https://zenodo.org/records/20683630 (DOI: https://doi.org/10.5281/zenodo.20683630)
+  https://zenodo.org/records/23813258 (DOI: https://doi.org/10.5281/zenodo.23813258)
 
 ---
 ##  Model Architecture
