@@ -69,6 +69,9 @@ python train_thermompnn.py config.yaml $@
 ```
 Recommended hardware: NVIDIA A100 GPU
 
+### 10-Fold Cross-Validation Training Dataset Creation
+- To generate the training datasets for 10-fold cross-validation model retraining, follow the instructions provided in the `10CV_training_data_split.ipynb` notebook.
+
 ## Inference: Mutation Stability Prediction
 ### **Input** 
 - Protein structure file (.pdb)
